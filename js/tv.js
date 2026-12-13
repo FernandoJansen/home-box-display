@@ -3,6 +3,7 @@ const $ = (sel) => document.querySelector(sel);
 const store = abrirStore();
 const params = new URLSearchParams(location.search);
 const modoPrevia = params.has('previa');
+const modoTablet = !modoPrevia && params.has('tablet');
 
 document.querySelectorAll('[data-nome-box]').forEach((el) => (el.textContent = CONFIG.nomeBox));
 
@@ -101,9 +102,10 @@ function trocarFotos(fotos) {
     const src = fotos[lado];
     fig.classList.add('trocando');
     setTimeout(() => {
+      if (chave !== fotosAtuais) return; // a etapa já mudou de novo
       if (!src) { fig.hidden = true; return; }
       const img = fig.querySelector('img');
-      img.onload = () => { fig.hidden = false; fig.classList.remove('trocando'); };
+      img.onload = () => { if (chave !== fotosAtuais) return; fig.hidden = false; fig.classList.remove('trocando'); };
       img.onerror = () => { fig.hidden = true; };
       img.src = src;
     }, 250);
@@ -169,9 +171,99 @@ function iniciarTV() {
   render();
 }
 
+// ---------------------------------------------------------------------
+// Modo tablet: mostra e controla o treino no próprio aparelho, sem pareamento.
+// A TV apenas espelha a tela do tablet.
+// ---------------------------------------------------------------------
+function lerSalvo(chave) {
+  try { return JSON.parse(localStorage.getItem(chave)); } catch { return null; }
+}
+
+function iniciarTablet() {
+  document.body.classList.add('tablet');
+  $('#espera-codigo').hidden = true;
+  $('#tablet-inicio').hidden = false;
+
+  let programacao = null;
+  const blocosDe = (dia) => programacao?.dias[dia]?.blocos ?? null;
+
+  // Dia e etapa sobrevivem a um recarregamento, mas só valem no mesmo dia.
+  const hoje = () => new Date().toDateString();
+  const salvo = lerSalvo('hbd:tablet');
+  if (salvo?.data === hoje() && DIAS.some((d) => d.id === salvo.dia)) {
+    estado.dia = salvo.dia;
+    if (Number.isInteger(salvo.etapa)) estado.etapa = salvo.etapa;
+  }
+
+  function atualizar(novo) {
+    aplicar(novo);
+    localStorage.setItem('hbd:tablet', JSON.stringify({ dia: estado.dia, etapa: estado.etapa, data: hoje() }));
+    $('#tablet-dias').replaceChildren(...DIAS.map((d) => {
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.textContent = d.nome;
+      b.setAttribute('aria-pressed', String(d.id === estado.dia));
+      b.addEventListener('click', () => atualizar({ dia: d.id, etapa: -1, blocos: blocosDe(d.id) }));
+      return b;
+    }));
+    $('#tablet-iniciar').disabled = !estado.blocos;
+    $('#tablet-nav').hidden = estado.etapa < 0 || !estado.blocos;
+    $('#tablet-proximo').disabled = estado.etapa >= ETAPAS.length - 1;
+  }
+  const mover = (passo) => { if (estado.blocos) atualizar({ etapa: estado.etapa + passo }); };
+
+  async function carregar() {
+    let aviso = '';
+    try {
+      const p = await store.carregar('publicada');
+      programacao = p ? normalizar(p.dados) : null;
+      if (p) localStorage.setItem('hbd:tablet-copia', JSON.stringify(p.dados));
+      aviso = p ? programacao.semana : 'Nenhuma semana publicada. Publique pela administração.';
+    } catch {
+      // Sem internet: usa a última semana que este tablet baixou.
+      const copia = lerSalvo('hbd:tablet-copia');
+      programacao ??= copia ? normalizar(copia) : null;
+      aviso = programacao ? 'Sem conexão: usando a última semana baixada' : 'Sem conexão para carregar os treinos';
+    }
+    $('#tablet-aviso').textContent = aviso;
+    atualizar({ blocos: blocosDe(estado.dia) });
+  }
+
+  $('#tablet-iniciar').addEventListener('click', () => atualizar({ etapa: 0 }));
+  $('#tablet-anterior').addEventListener('click', () => mover(-1));
+  $('#tablet-proximo').addEventListener('click', () => mover(1));
+
+  // Deslizar o dedo: para a esquerda avança, para a direita volta.
+  let inicio = null;
+  document.addEventListener('pointerdown', (ev) => {
+    inicio = ev.isPrimary && !ev.target.closest('button') ? { x: ev.clientX, y: ev.clientY } : null;
+  });
+  document.addEventListener('pointerup', (ev) => {
+    if (!inicio || !ev.isPrimary) return;
+    const dx = ev.clientX - inicio.x;
+    const dy = ev.clientY - inicio.y;
+    inicio = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) mover(dx < 0 ? 1 : -1);
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowRight' || ev.key === 'PageDown') mover(1);
+    if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') mover(-1);
+  });
+
+  // Busca semanas novas ao voltar para o app, ao recuperar a internet e a cada 5 min.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') carregar();
+  });
+  window.addEventListener('online', carregar);
+  setInterval(carregar, 5 * 60 * 1000);
+
+  atualizar({});
+  carregar();
+}
+
 // Teclado: setas também funcionam na TV (útil com controle remoto/teclado sem fio).
 document.addEventListener('keydown', (ev) => {
-  if (!estado.blocos) return;
+  if (modoTablet || !estado.blocos) return; // o modo tablet tem o próprio teclado
   if (ev.key === 'ArrowRight' || ev.key === 'PageDown' || ev.key === ' ') aplicar({ etapa: estado.etapa + 1 });
   if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') aplicar({ etapa: estado.etapa - 1 });
 });
@@ -189,4 +281,6 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && wakeLock) manterTelaLigada();
 });
 
-if (modoPrevia) iniciarPrevia(); else iniciarTV();
+if (modoPrevia) iniciarPrevia();
+else if (modoTablet) iniciarTablet();
+else iniciarTV();

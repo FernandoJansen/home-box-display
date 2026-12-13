@@ -19,8 +19,8 @@ const CONFIG = {
   // políticas RLS definidas em supabase/schema.sql.
   // NUNCA coloque aqui a service_role key.
   // ---------------------------------------------------------------
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://eryjqfrgseaarbnhnznt.supabase.co',
+  supabaseAnonKey: 'sb_publishable_-WBF9bov1FXZEsnrWhImUg_ceQ0YH5K',
 
   // ---------------------------------------------------------------
   // FOTOS DOS ATLETAS (arquivos dentro de assets/atletas/)

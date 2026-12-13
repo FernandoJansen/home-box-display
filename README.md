@@ -1,13 +1,14 @@
 # Home Box Display
 
-Site estático (HTML, CSS e JavaScript puro, sem build) para exibir os treinos na TV, controlados pelo tablet e cadastrados pelo computador.
+Site estático (HTML, CSS e JavaScript puro, sem build) para exibir os treinos no tablet (a TV só espelha a tela dele), cadastrados pelo computador.
 
 | Página | Onde abrir | Para quê |
 |---|---|---|
 | `admin.html` | Computador | Cadastrar seg/qua/sex, salvar rascunho, publicar a semana |
-| `controle.html` | Tablet ou celular | Parear com a TV, escolher o dia, avançar e voltar etapas |
-| `tv.html` | Navegador da TV | Mostra só a etapa atual, sem controles |
-| `index.html` | Qualquer | Atalhos para as três |
+| `tv.html?tablet=1` | Tablet | Escolher o dia e passar as etapas (setas ou deslizando o dedo) |
+| `index.html` | Qualquer | Atalhos para as duas telas acima |
+
+O modo antigo, com a TV abrindo `tv.html` e o tablet pareado por código em `controle.html`, continua disponível, mas sem atalho na página inicial.
 
 ## Testar no computador (modo local, sem Supabase)
 

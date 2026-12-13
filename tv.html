@@ -2,7 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>TV · Home Box Display</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +28,12 @@
         <span class="codigo" id="codigo"></span>
         <span class="dica" id="espera-dica">Abra o controle no tablet e digite este código</span>
       </div>
+      <!-- Só no modo tablet (tv.html?tablet=1) -->
+      <div class="tablet-inicio" id="tablet-inicio" hidden>
+        <div class="tablet-dias" id="tablet-dias"></div>
+        <button class="btn btn-primario" id="tablet-iniciar" disabled>Iniciar ▶</button>
+        <p class="tablet-aviso" id="tablet-aviso" role="status">Carregando treinos…</p>
+      </div>
     </section>
 
     <!-- Etapa atual -->
@@ -38,6 +46,10 @@
   </main>
 
   <footer class="progresso" id="progresso" hidden><i></i><i></i><i></i></footer>
+  <nav class="tablet-nav" id="tablet-nav" hidden>
+    <button id="tablet-anterior" aria-label="Etapa anterior">◀</button>
+    <button id="tablet-proximo" aria-label="Próxima etapa">▶</button>
+  </nav>
   <div class="selo-previa" id="selo-previa" hidden>PRÉVIA DO RASCUNHO · use ← → para navegar</div>
 
   <!-- Scripts comuns (sem módulos ES, para funcionar também abrindo o arquivo direto) -->

@@ -33,6 +33,12 @@ alter table public.programacao enable row level security;
 alter table public.admins enable row level security;
 -- Nenhuma policy em "admins": ninguém lê nem altera pela API, só pelo painel.
 
+-- Permissões explícitas: projetos novos do Supabase podem não liberar tabelas
+-- para a API automaticamente. As policies abaixo continuam filtrando as linhas.
+grant select on public.programacao to anon, authenticated;
+grant insert, update on public.programacao to authenticated;
+grant execute on function public.eh_admin() to authenticated;
+
 -- Leitura pública apenas da semana publicada (tablet não precisa de login).
 drop policy if exists "publicada visivel para todos" on public.programacao;
 create policy "publicada visivel para todos"
