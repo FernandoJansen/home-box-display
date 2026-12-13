@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Box Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%230b0b0c%22/%3E%3Crect x=%222%22 y=%222%22 width=%222%22 height=%226%22 fill=%22%23d7262e%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; padding: 2rem; }
+    .marca { font-size: 2.4rem; margin-bottom: 0.4rem; }
+    p.sub { color: var(--cinza); margin: 0 0 2rem; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; }
+    nav { display: grid; gap: 0.8rem; width: min(420px, 90vw); }
+    a {
+      display: grid; grid-template-columns: 1fr auto; align-items: center;
+      padding: 1.1rem 1.3rem; background: var(--chumbo); border-left: 4px solid var(--vermelho);
+      border-radius: var(--raio); color: var(--branco); text-decoration: none;
+    }
+    a:hover { background: var(--cinza-escuro); }
+    a strong { font-family: var(--fonte-titulo); font-size: 1.25rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+    a small { grid-column: 1; color: var(--cinza); }
+    a span { grid-row: 1 / span 2; grid-column: 2; color: var(--vermelho); font-size: 1.4rem; }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="marca">HOME BOX</div>
+    <p class="sub">Display de treinos</p>
+    <nav>
+      <a href="tv.html"><strong>TV</strong><small>Abra no navegador da TV</small><span>→</span></a>
+      <a href="controle.html"><strong>Controle</strong><small>Tablet ou celular</small><span>→</span></a>
+      <a href="admin.html"><strong>Administração</strong><small>Computador: cadastrar e publicar</small><span>→</span></a>
+    </nav>
+  </div>
+</body>
+</html>

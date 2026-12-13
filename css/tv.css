@@ -1,0 +1,227 @@
+/* Tela da TV: tudo em vh/vw para escalar com qualquer resolução (720p a 4K). */
+body.tv {
+  overflow: hidden;
+  cursor: none;
+  user-select: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, #1a1b1e 0%, var(--preto) 70%),
+    var(--preto);
+}
+
+/* Textura industrial discreta: linhas diagonais finas */
+body.tv::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 14px);
+  pointer-events: none;
+}
+
+/* ---------------- Fotos laterais ---------------- */
+.foto {
+  position: fixed;
+  bottom: 0;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: flex-end;   /* foto apoiada na base da tela */
+  z-index: 0;
+  transition: opacity 0.6s ease;
+}
+.foto.esquerda { left: 0; }
+.foto.direita { right: 0; }
+.foto img {
+  display: block;
+  /* Tamanho natural limitado pela tela: mantém a proporção, sem corte e sem
+     ampliar uma foto pequena além do tamanho original. */
+  width: auto;
+  height: auto;
+  max-height: 100vh;
+  max-width: 36vw;
+  opacity: 0.55;
+  filter: grayscale(0.25) contrast(1.05);
+}
+/* Sombra + transição gradual: máscara faz a foto sumir em direção ao centro e à base,
+   misturando com qualquer fundo sem criar borda visível. */
+.foto img {
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.foto.esquerda img {
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 35%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 100%);
+}
+.foto.direita img {
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 35%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 100%);
+}
+.foto.trocando { opacity: 0; }
+
+/* ---------------- Palco central ---------------- */
+.palco {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  display: flex;           /* flex (e não grid) para a altura da cena ser fixa e o ajuste de fonte funcionar */
+  justify-content: center;
+  padding: 5vh 6vw 8vh;
+}
+.cena {
+  width: min(64vw, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.cena[hidden] { display: none; }
+
+/* Espera */
+.espera-marca {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 13vh;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 2.5vh;
+}
+.espera-marca::before {
+  content: '';
+  width: 2vh;
+  height: 11vh;
+  background: var(--vermelho);
+}
+.espera-dia {
+  margin-top: 3vh;
+  font-family: var(--fonte-titulo);
+  font-size: 5vh;
+  letter-spacing: 0.3em;
+  color: var(--cinza-claro);
+  text-transform: uppercase;
+}
+.espera-codigo {
+  position: fixed;
+  bottom: 6vh;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8vh;
+  color: var(--cinza);
+  font-size: 2.2vh;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.espera-codigo .codigo {
+  font-family: var(--fonte-titulo);
+  font-size: 7vh;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  color: var(--branco);
+  padding-left: 0.35em; /* compensa o letter-spacing para centralizar */
+}
+/* Depois de pareado, o código fica discreto */
+.espera-codigo.pareado .codigo { font-size: 3vh; color: var(--cinza); }
+.espera-codigo.pareado .dica { display: none; }
+
+/* Etapa */
+.etapa-topo {
+  font-family: var(--fonte-titulo);
+  font-size: 2.6vh;
+  letter-spacing: 0.35em;
+  color: var(--cinza);
+  text-transform: uppercase;
+  padding-left: 0.35em;
+}
+.etapa-titulo {
+  font-size: 11vh;
+  font-weight: 700;
+  line-height: 1.05;
+  margin-top: 1.2vh;
+  letter-spacing: 0.05em;
+  color: var(--branco);
+}
+.etapa-titulo::after {
+  content: '';
+  display: block;
+  width: 9vh;
+  height: 0.8vh;
+  margin: 2vh auto 0;
+  background: var(--vermelho);
+}
+.etapa-formato {
+  margin-top: 2.5vh;
+  font-family: var(--fonte-titulo);
+  font-size: 4.6vh;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--vermelho);
+  text-transform: uppercase;
+}
+.etapa-formato:empty { display: none; }
+
+.etapa-conteudo {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  margin-top: 3vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 6vh;           /* valor inicial; tv.js ajusta para caber */
+  line-height: 1.28;
+  font-weight: 500;
+}
+.etapa-conteudo > * { flex-shrink: 0; }
+.etapa-conteudo .linha { white-space: pre-wrap; overflow-wrap: anywhere; }
+.etapa-conteudo .linha b { font-weight: 600; color: var(--branco); }
+.etapa-conteudo .linha span { color: var(--cinza-claro); }
+.etapa-conteudo .vazio { height: 0.6em; }
+
+/* Progresso das etapas */
+.progresso {
+  position: fixed;
+  left: 50%;
+  bottom: 3.5vh;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1vh;
+  z-index: 2;
+}
+.progresso i {
+  width: 7vh;
+  height: 0.6vh;
+  background: var(--cinza-escuro);
+  transition: background 0.3s;
+}
+.progresso i.feito { background: var(--cinza); }
+.progresso i.atual { background: var(--vermelho); }
+
+.selo-previa {
+  position: fixed;
+  top: 2vh;
+  right: 2vh;
+  z-index: 3;
+  padding: 0.6vh 1.2vh;
+  background: #4a3a12;
+  color: #ffd36b;
+  font-size: 1.8vh;
+  letter-spacing: 0.1em;
+  border-radius: 3px;
+}
+
+/* Entrada da cena: movimento curto e legível */
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(2.5vh); }
+  to   { opacity: 1; transform: none; }
+}
+.cena.animar { animation: entrar 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cena.animar { animation: none; }
+}

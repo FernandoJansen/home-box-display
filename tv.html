@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV · Home Box Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%230b0b0c%22/%3E%3Crect x=%222%22 y=%222%22 width=%222%22 height=%226%22 fill=%22%23d7262e%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tv.css">
+</head>
+<body class="tv">
+  <!-- Fotos laterais: trocadas por etapa conforme js/config.js -->
+  <figure class="foto esquerda" hidden><img alt=""></figure>
+  <figure class="foto direita" hidden><img alt=""></figure>
+
+  <main class="palco">
+    <!-- Tela de espera / pareamento -->
+    <section class="cena" id="espera">
+      <div class="espera-marca" data-nome-box>HOME BOX</div>
+      <div class="espera-dia" id="espera-dia"></div>
+      <div class="espera-codigo" id="espera-codigo">
+        <span class="rotulo">Código da TV</span>
+        <span class="codigo" id="codigo"></span>
+        <span class="dica" id="espera-dica">Abra o controle no tablet e digite este código</span>
+      </div>
+    </section>
+
+    <!-- Etapa atual -->
+    <section class="cena" id="etapa" hidden>
+      <div class="etapa-topo" id="etapa-topo"></div>
+      <h1 class="etapa-titulo" id="etapa-titulo"></h1>
+      <div class="etapa-formato" id="etapa-formato"></div>
+      <div class="etapa-conteudo" id="etapa-conteudo"></div>
+    </section>
+  </main>
+
+  <footer class="progresso" id="progresso" hidden><i></i><i></i><i></i></footer>
+  <div class="selo-previa" id="selo-previa" hidden>PRÉVIA DO RASCUNHO · use ← → para navegar</div>
+
+  <!-- Scripts comuns (sem módulos ES, para funcionar também abrindo o arquivo direto) -->
+  <script src="js/config.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/tv.js"></script>
+</body>
+</html>

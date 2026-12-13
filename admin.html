@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administração · Home Box Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%230b0b0c%22/%3E%3Crect x=%222%22 y=%222%22 width=%222%22 height=%226%22 fill=%22%23d7262e%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="marca" data-nome-box>HOME BOX</span>
+    <span class="topo-sub">Administração</span>
+    <span class="espaco"></span>
+    <span class="etiqueta" id="modo"></span>
+    <button class="btn btn-fantasma btn-pequeno" id="btn-sair" hidden>Sair</button>
+  </header>
+
+  <!-- Login (apenas no modo Supabase) -->
+  <section id="tela-login" class="login" hidden>
+    <form id="form-login">
+      <h1>Entrar</h1>
+      <label>E-mail <input type="email" name="email" required autocomplete="username"></label>
+      <label>Senha <input type="password" name="senha" required autocomplete="current-password"></label>
+      <button class="btn btn-primario" type="submit">Entrar</button>
+      <p class="erro" id="erro-login" hidden></p>
+    </form>
+  </section>
+
+  <main id="tela-admin" hidden>
+    <section class="barra">
+      <label class="campo-semana">
+        <span>Semana</span>
+        <input id="semana" type="text" placeholder="Ex.: 15 a 19 de dezembro" maxlength="60">
+      </label>
+      <div class="barra-acoes">
+        <button class="btn" id="btn-salvar" title="Ctrl+S">Salvar rascunho</button>
+        <button class="btn btn-fantasma" id="btn-preview">Pré-visualizar na tela da TV</button>
+        <button class="btn btn-primario" id="btn-publicar">Publicar nova semana</button>
+      </div>
+    </section>
+
+    <section class="status">
+      <div><span class="status-rotulo">Rascunho</span> <span class="etiqueta" id="status-rascunho">—</span></div>
+      <div><span class="status-rotulo">No ar (TV e tablet)</span> <span id="status-publicada" class="status-valor">—</span></div>
+      <button class="btn btn-fantasma btn-pequeno" id="btn-descartar">Descartar rascunho e voltar ao publicado</button>
+    </section>
+
+    <nav class="abas" id="abas" role="tablist"></nav>
+
+    <section class="blocos" id="blocos"></section>
+
+    <p class="ajuda">
+      Cada linha do texto vira uma linha na TV. Use uma linha vazia para separar grupos.
+      O tamanho da letra na TV se ajusta sozinho à quantidade de texto.
+    </p>
+  </main>
+
+  <template id="tpl-bloco">
+    <article class="bloco">
+      <header>
+        <span class="bloco-num"></span>
+        <h2 class="bloco-titulo"></h2>
+        <span class="bloco-desc"></span>
+      </header>
+      <label>
+        <span>Formato / destaque <em>(opcional, aparece em vermelho)</em></span>
+        <input type="text" class="bloco-formato" maxlength="60">
+      </label>
+      <label class="crescer">
+        <span>Conteúdo</span>
+        <textarea class="bloco-conteudo" spellcheck="false"></textarea>
+      </label>
+      <footer class="bloco-info"></footer>
+    </article>
+  </template>
+
+  <dialog id="dlg-publicar">
+    <h2>Publicar nova semana?</h2>
+    <p>A programação publicada atual será <strong>substituída</strong> pelo rascunho. O tablet e a TV passam a mostrar a nova semana. A versão anterior não fica guardada.</p>
+    <div class="acoes">
+      <button class="btn btn-fantasma" value="cancelar">Cancelar</button>
+      <button class="btn btn-primario" id="btn-confirmar-publicar">Publicar</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-descartar">
+    <h2>Descartar rascunho?</h2>
+    <p>As alterações do rascunho serão perdidas e ele volta a ser igual à semana publicada.</p>
+    <div class="acoes">
+      <button class="btn btn-fantasma" value="cancelar">Cancelar</button>
+      <button class="btn btn-primario" id="btn-confirmar-descartar">Descartar</button>
+    </div>
+  </dialog>
+
+  <div class="aviso-toast" id="toast" role="status"></div>
+
+  <!-- Scripts comuns (sem módulos ES, para funcionar também abrindo o arquivo direto) -->
+  <script src="js/config.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

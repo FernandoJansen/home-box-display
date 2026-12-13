@@ -1,0 +1,126 @@
+body { background: var(--grafite); }
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + 0.8rem) 1.1rem 0.8rem;
+  background: var(--preto);
+  border-bottom: 1px solid var(--cinza-escuro);
+}
+.conexao { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: var(--cinza); }
+.conexao i { width: 9px; height: 9px; border-radius: 50%; background: var(--cinza-escuro); }
+.conexao.aguardando i { background: #e0a526; }
+.conexao.ok i { background: var(--ok); box-shadow: 0 0 0 3px rgba(63,174,90,0.2); }
+.conexao.ok { color: var(--branco); }
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(env(safe-area-inset-bottom) + 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.cartao { background: var(--chumbo); border-radius: var(--raio); padding: 0.8rem 1rem; }
+.linha-codigo { display: flex; align-items: center; gap: 0.6rem; }
+.linha-codigo label { color: var(--cinza); font-size: 0.85rem; white-space: nowrap; }
+.linha-codigo input {
+  flex: 1;
+  min-width: 0;
+  background: var(--preto);
+  border: 1px solid var(--cinza-escuro);
+  border-radius: var(--raio);
+  padding: 0.5em;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  letter-spacing: 0.4em;
+  text-align: center;
+  outline: none;
+}
+.linha-codigo input:focus { border-color: var(--vermelho); }
+.linha-pareado { display: flex; align-items: center; justify-content: space-between; }
+.linha-pareado strong { font-family: var(--fonte-titulo); letter-spacing: 0.2em; font-size: 1.15rem; }
+.btn-pequeno { padding: 0.4em 0.8em; font-size: 0.8rem; }
+
+/* Dias */
+.dias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.dia {
+  appearance: none;
+  border: 1px solid var(--cinza-escuro);
+  background: var(--chumbo);
+  border-radius: var(--raio);
+  padding: 0.9rem 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cinza-claro);
+  cursor: pointer;
+}
+.dia[aria-checked='true'] { background: var(--branco); color: var(--preto); border-color: var(--branco); }
+.semana { margin: -0.3rem 0 0; text-align: center; color: var(--cinza); font-size: 0.85rem; min-height: 1.2em; }
+
+/* Etapas */
+.etapas { display: grid; gap: 0.5rem; }
+.etapa {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  border: 1px solid var(--cinza-escuro);
+  background: var(--chumbo);
+  border-radius: var(--raio);
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+}
+.etapa .num { font-family: var(--fonte-titulo); font-size: 1.6rem; font-weight: 700; color: var(--cinza); line-height: 1; }
+.etapa .nome { font-family: var(--fonte-titulo); font-size: 1.15rem; letter-spacing: 0.06em; }
+.etapa .formato { font-size: 0.85rem; color: var(--cinza); }
+.etapa .vazia { font-size: 0.75rem; color: #ffd36b; }
+.etapa.atual { border-color: var(--vermelho); background: #2a1416; }
+.etapa.atual .num { color: var(--vermelho); }
+
+/* Navegação: botões grandes para uso com uma mão, sem olhar muito */
+.navegacao { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.6rem; }
+.nav { padding: 1.4rem 0; font-size: 1.25rem; }
+.largura { width: 100%; }
+
+/* Prévia */
+.previa {
+  background: var(--preto);
+  border: 1px solid var(--cinza-escuro);
+  border-radius: var(--raio);
+  padding: 1rem;
+  text-align: center;
+}
+.previa-rotulo { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cinza); }
+.previa-titulo { font-family: var(--fonte-titulo); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.05em; margin-top: 0.3rem; }
+.previa-formato { font-family: var(--fonte-titulo); color: var(--vermelho); letter-spacing: 0.1em; text-transform: uppercase; }
+.previa-formato:empty { display: none; }
+.previa-conteudo {
+  font-family: var(--fonte-texto);
+  white-space: pre-wrap;
+  margin: 0.6rem 0 0;
+  color: var(--cinza-claro);
+  line-height: 1.45;
+}
+.previa-conteudo:empty { display: none; }
+
+/* Tablet na horizontal: etapas e prévia lado a lado */
+@media (min-width: 900px) and (orientation: landscape) {
+  main {
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  #pareamento, .dias, .semana { grid-column: 1 / -1; }
+  .previa { grid-column: 2; grid-row: 4 / span 3; }
+}

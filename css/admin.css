@@ -1,0 +1,140 @@
+body { min-height: 100%; background: var(--grafite); }
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  background: var(--preto);
+  border-bottom: 1px solid var(--cinza-escuro);
+}
+.topo .marca { font-size: 1.15rem; }
+.topo-sub { color: var(--cinza); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; }
+.espaco { flex: 1; }
+.btn-pequeno { padding: 0.4em 0.8em; font-size: 0.8rem; }
+
+main { padding: 1.25rem 1.5rem 3rem; max-width: 1500px; margin: 0 auto; }
+
+/* Barra superior */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.campo-semana { display: grid; gap: 0.3rem; min-width: 280px; }
+.campo-semana span, label > span {
+  font-size: 0.75rem;
+  color: var(--cinza);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+label em { text-transform: none; letter-spacing: 0; font-style: normal; color: var(--cinza-escuro); color: #6b6f75; }
+.barra-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+input[type='text'], input[type='email'], input[type='password'], textarea {
+  width: 100%;
+  background: var(--preto);
+  border: 1px solid var(--cinza-escuro);
+  border-radius: var(--raio);
+  padding: 0.6em 0.75em;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus { border-color: var(--vermelho); }
+.campo-semana input { font-size: 1.1rem; }
+
+/* Status */
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.75rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--chumbo);
+  border-radius: var(--raio);
+  font-size: 0.9rem;
+}
+.status-rotulo { color: var(--cinza); margin-right: 0.3rem; }
+.status-valor { color: var(--cinza-claro); }
+.status .btn { margin-left: auto; }
+
+/* Abas dos dias */
+.abas { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--cinza-escuro); }
+.aba {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.7rem 1.6rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  position: relative;
+}
+.aba:hover { color: var(--branco); }
+.aba[aria-selected='true'] { color: var(--branco); border-bottom-color: var(--vermelho); }
+.aba .pontos { display: inline-flex; gap: 3px; margin-left: 0.6rem; vertical-align: middle; }
+.aba .pontos i { width: 6px; height: 6px; border-radius: 50%; background: var(--cinza-escuro); }
+.aba .pontos i.cheio { background: var(--vermelho); }
+
+/* Blocos */
+.blocos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+@media (max-width: 1000px) { .blocos { grid-template-columns: 1fr; } }
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background: var(--chumbo);
+  border-radius: var(--raio);
+  border-top: 4px solid var(--vermelho);
+  padding: 1rem;
+}
+.bloco header { display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; align-items: baseline; }
+.bloco-num {
+  grid-row: span 2;
+  font-family: var(--fonte-titulo);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--vermelho);
+  line-height: 1;
+}
+.bloco-titulo { font-size: 1.3rem; }
+.bloco-desc { color: var(--cinza); font-size: 0.85rem; }
+.bloco label { display: grid; gap: 0.3rem; }
+.bloco textarea {
+  min-height: 340px;
+  resize: vertical;
+  line-height: 1.5;
+  font-family: var(--fonte-texto);
+}
+.bloco-info { font-size: 0.75rem; color: var(--cinza); text-align: right; }
+.bloco-info.alerta { color: #ffd36b; }
+
+.ajuda { color: var(--cinza); font-size: 0.85rem; margin-top: 1rem; }
+
+/* Login */
+.login { display: grid; place-items: center; min-height: 70vh; }
+.login form {
+  width: min(360px, 90vw);
+  display: grid;
+  gap: 1rem;
+  background: var(--chumbo);
+  padding: 2rem;
+  border-radius: var(--raio);
+  border-top: 4px solid var(--vermelho);
+}
+.login label { display: grid; gap: 0.3rem; font-size: 0.85rem; color: var(--cinza-claro); }
+.erro { color: #ff8a8f; margin: 0; }
